@@ -3,6 +3,7 @@ import {
   DECEMBER_DATES,
   formatDateIs,
   isDateUnlocked,
+  isLocalHost,
   isValidISODate,
   latestUnlockedDate,
   readPreviewDate,
@@ -30,16 +31,19 @@ describe('dates', () => {
     expect(readPreviewDate('?previewDate=2026-12-24')).toBe('2026-12-24');
     expect(readPreviewDate('?previewDate=2026-02-30')).toBeNull();
     expect(readPreviewDate('?previewDate=tomorrow')).toBeNull();
-    expect(resolveToday('?previewDate=2026-12-31', new Date('2026-10-16T12:00:00Z'))).toBe('2026-12-31');
-    expect(resolveToday('', new Date('2026-10-16T12:00:00Z'), false)).toBe('2026-10-16');
+    expect(resolveToday('?previewDate=2026-12-31', new Date('2026-10-16T12:00:00Z'), 'localhost')).toBe('2026-12-31');
+    expect(resolveToday('', new Date('2026-10-16T12:00:00Z'), 'localhost')).toBe('2026-10-16');
   });
 
-  it('opens every day for testing while OPEN_ALL_DAYS is on, unless previewDate is given', () => {
-    const october = new Date('2026-10-16T12:00:00Z');
-    expect(sitePhase(resolveToday('', october, true))).toBe('after');
-    expect(sitePhase(resolveToday('', new Date('2026-12-05T12:00:00Z'), true))).toBe('after');
-    expect(resolveToday('?previewDate=2026-11-20', october, true)).toBe('2026-11-20');
-    expect(resolveToday('', new Date('2027-01-05T12:00:00Z'), true)).toBe('2027-01-05');
+  it('follows the real date on the live site: one day unlocks per day, previewDate is ignored', () => {
+    const live = 'aron5109.github.io';
+    expect(isLocalHost(live)).toBe(false);
+    expect(isLocalHost('127.0.0.1')).toBe(true);
+    const dec5 = resolveToday('?previewDate=2026-12-24', new Date('2026-12-05T12:00:00Z'), live);
+    expect(dec5).toBe('2026-12-05');
+    expect(isDateUnlocked('2026-12-05', dec5)).toBe(true);
+    expect(isDateUnlocked('2026-12-06', dec5)).toBe(false);
+    expect(sitePhase(resolveToday('', new Date('2026-11-30T23:59:00Z'), live))).toBe('before');
   });
 
   it('validates ISO dates', () => {
