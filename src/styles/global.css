@@ -11,11 +11,12 @@
   --surface-raised: #731620;
   --ink: #2e060a;
   --gold: #deb462;
+  --gold-text: #f4d898; /* brass for text: lighter than --gold so thin serif type stays readable */
   --gold-deep: #b48a3c;
   --on-gold: #2a0609;
   --cream: #f6ecd9;
-  --muted: rgba(246, 236, 217, 0.78);
-  --faint: rgba(246, 236, 217, 0.6);
+  --muted: rgba(246, 236, 217, 0.9);
+  --faint: rgba(246, 236, 217, 0.78);
   --border: rgba(246, 236, 217, 0.14);
   --rule: rgba(246, 236, 217, 0.18);
   --border-strong: rgba(222, 180, 98, 0.55);
@@ -200,10 +201,10 @@ a:hover {
 }
 
 .eyebrow {
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 600;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -275,10 +276,9 @@ a:hover {
 .nebula-subtitle {
   margin-top: 14px;
   font-family: var(--font-display);
-  font-style: italic;
   font-weight: 500;
   font-size: clamp(1.15rem, 3.6vw, 1.7rem);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .skip-intro {
@@ -726,8 +726,8 @@ a:hover {
 .orbit-preview-hint {
   margin-top: 10px;
   font-family: var(--font-display);
-  font-style: italic;
   font-size: 1.35rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -865,17 +865,16 @@ a:hover {
 .forecast-range {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
 .forecast-headline {
   margin-top: 18px;
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 4.8vw, 1.85rem);
   line-height: 1.25;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .forecast-sections {
@@ -893,10 +892,10 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 500;
+  font-size: 1.4rem;
+  font-weight: 600;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -918,7 +917,8 @@ a:hover {
 .forecast-section-text {
   margin-top: 8px;
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-weight: 500;
+  font-size: 1.3rem;
   line-height: 1.5;
   max-width: 62ch;
 }
@@ -942,10 +942,10 @@ a:hover {
 }
 
 .star-message-title {
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.3rem;
+  font-weight: 600;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -954,9 +954,9 @@ a:hover {
 .star-message-text {
   margin-top: 4px;
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.25rem;
-  line-height: 1.35;
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.4;
 }
 
 .forecast-actions {
@@ -1097,45 +1097,55 @@ a:hover {
   border-top: 1px solid var(--border);
 }
 
+/* The text comes first: title and subtitle on the left, a small constellation on the right. */
+.zodiac-info-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  column-gap: 16px;
+  align-items: start;
+}
+
 .zodiac-info-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.7rem;
   line-height: 1.15;
 }
 
+.zodiac-info-glyph {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--gold-text);
+}
+
 .zodiac-info-art {
-  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
   display: grid;
   place-items: center;
-  margin: 14px 0 6px;
-  padding: 10px;
-  aspect-ratio: 16 / 10;
+  width: 84px;
+  height: 84px;
+  padding: 6px;
   border-radius: var(--radius-small);
   background: var(--background-deep);
 }
 
 .zodiac-info-constellation {
-  width: min(180px, 70%);
-  height: auto;
-  aspect-ratio: 1;
-}
-
-.zodiac-info-glyph {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 30px;
-  height: 30px;
-  color: var(--gold);
+  width: 100%;
+  height: 100%;
 }
 
 .zodiac-info-subtitle {
-  margin-top: 12px;
-  color: var(--gold);
+  margin-top: 6px;
+  color: var(--gold-text);
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 600;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
   line-height: 1.3;
@@ -1150,22 +1160,23 @@ a:hover {
   display: grid;
   gap: 2px;
   padding: 9px 0;
-  border-bottom: 1px solid rgba(246, 236, 217, 0.09);
+  border-bottom: 1px solid rgba(246, 236, 217, 0.16);
 }
 
 .zodiac-info-row dt {
-  color: var(--faint);
-  font-size: 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .zodiac-info-row dd {
-  font-size: 0.98rem;
+  font-size: 1.08rem;
+  line-height: 1.4;
 }
 
 .zodiac-info-note {
   margin-top: 12px;
   color: var(--faint);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   line-height: 1.5;
 }
 
@@ -1753,9 +1764,10 @@ html.is-embedded body {
 
 .reading-date {
   padding-bottom: 10px;
-  color: var(--gold);
+  color: var(--gold-text);
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+  font-weight: 600;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
 }
@@ -1769,7 +1781,7 @@ html.is-embedded body {
   background: transparent;
   color: var(--muted);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -1783,7 +1795,7 @@ html.is-embedded body {
 
 .reading-tab[aria-selected='true'] {
   border-bottom-color: var(--gold);
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
 .reading-panel {
@@ -1815,7 +1827,7 @@ html.is-embedded body {
 
 .is-tabbed .forecast-headline {
   margin-top: 10px;
-  font-size: 1.35rem;
+  font-size: 1.55rem;
 }
 
 .is-tabbed .forecast-sections {
@@ -1828,7 +1840,7 @@ html.is-embedded body {
 
 .is-tabbed .forecast-section-text {
   margin-top: 4px;
-  font-size: 1.12rem;
+  font-size: 1.25rem;
   line-height: 1.4;
 }
 
@@ -1838,7 +1850,7 @@ html.is-embedded body {
 }
 
 .is-tabbed .star-message-text {
-  font-size: 1.12rem;
+  font-size: 1.25rem;
 }
 
 .is-tabbed .forecast-actions {
@@ -1883,6 +1895,19 @@ html.is-embedded body {
 
 .is-tabbed .action-button {
   white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  /* "Um merkið" on a wide frame: the facts in two columns, all in view without scrolling */
+  .reading-panel .zodiac-info-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .reading-panel .zodiac-info-art {
+    width: 96px;
+    height: 96px;
+  }
 }
 
 .sky-panel {
@@ -1936,7 +1961,7 @@ html.is-embedded body {
 
   .is-tabbed .forecast-headline {
     margin-top: 6px;
-    font-size: 1.15rem;
+    font-size: 1.3rem;
   }
 
   .is-tabbed .forecast-sections {
@@ -1948,11 +1973,11 @@ html.is-embedded body {
   }
 
   .is-tabbed .forecast-section-title {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
   }
 
   .is-tabbed .forecast-section-text {
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
   .is-tabbed .star-message {
@@ -1961,7 +1986,7 @@ html.is-embedded body {
   }
 
   .is-tabbed .star-message-text {
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
   .is-tabbed .forecast-actions {

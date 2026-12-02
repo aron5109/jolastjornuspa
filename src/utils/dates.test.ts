@@ -12,6 +12,7 @@ import {
   sitePhase,
   weekdayIs,
 } from './dates';
+import { OPEN_ALL_DAYS } from '../config';
 
 describe('dates', () => {
   it('lists all 31 December dates', () => {
@@ -40,6 +41,15 @@ describe('dates', () => {
     expect(sitePhase(resolveToday('', new Date('2026-12-05T12:00:00Z'), true))).toBe('after');
     expect(resolveToday('?previewDate=2026-11-20', october, true)).toBe('2026-11-20');
     expect(resolveToday('', new Date('2027-01-05T12:00:00Z'), true)).toBe('2027-01-05');
+  });
+
+  it('ships with the day locks on: one day opens per day', () => {
+    expect(OPEN_ALL_DAYS).toBe(false);
+    const second = new Date('2026-12-02T12:00:00Z');
+    expect(resolveToday('', second)).toBe('2026-12-02');
+    expect(isDateUnlocked('2026-12-01', '2026-12-02')).toBe(true);
+    expect(isDateUnlocked('2026-12-02', '2026-12-02')).toBe(true);
+    expect(isDateUnlocked('2026-12-03', '2026-12-02')).toBe(false);
   });
 
   it('validates ISO dates', () => {

@@ -65,9 +65,9 @@ Detection: `src/utils/embed.ts`. Styles: the "embedded" section at the end of `s
 
 ## Testing switch: `OPEN_ALL_DAYS`
 
-`src/config.ts` has one switch, `OPEN_ALL_DAYS`. **It is currently `true`**, so the site opens with all 31 days unlocked (the archive view), whatever the date. `?previewDate=` still overrides it, so the teaser and the day locks can be checked.
+`src/config.ts` has one switch, `OPEN_ALL_DAYS`. **It is `false` for the live site**: one day opens per day at midnight Reykjavik time. Today and earlier days can be opened, later days stay locked.
 
-**Before launch, set `OPEN_ALL_DAYS = false`** and push to `main`. The site then shows the teaser until 1 December and unlocks one day at a time, as described below.
+Set it to `true` only for testing: the site then opens with all 31 days unlocked (the archive view), whatever the date. `?previewDate=` overrides it either way, so the teaser and the day locks can be checked.
 
 ## Testing December before December: `previewDate`
 
