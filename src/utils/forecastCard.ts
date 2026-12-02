@@ -98,12 +98,12 @@ export async function renderForecastCard(sign: ZodiacSign, horoscope: DailyHoros
   ctx.font = `600 104px ${DISPLAY_FONT}`;
   ctx.fillText(sign.name, PADDING, y);
   y += 56;
-  ctx.fillStyle = 'rgba(246, 236, 217, 0.72)';
+  ctx.fillStyle = 'rgba(246, 236, 217, 0.9)';
   ctx.font = `400 30px ${BODY_FONT}`;
   ctx.fillText(sign.dateRange, PADDING, y);
   y += 70;
-  ctx.fillStyle = '#deb462';
-  ctx.font = `italic 500 44px ${DISPLAY_FONT}`;
+  ctx.fillStyle = '#f4d898';
+  ctx.font = `600 44px ${DISPLAY_FONT}`;
   ctx.fillText(`„${horoscope.headline}“`, PADDING, y);
   y += 40;
 
@@ -114,7 +114,7 @@ export async function renderForecastCard(sign: ZodiacSign, horoscope: DailyHoros
   ];
   for (const [title, text] of sections) {
     y += 54;
-    ctx.fillStyle = '#deb462';
+    ctx.fillStyle = '#f4d898';
     ctx.font = `600 40px ${DISPLAY_FONT}`;
     ctx.fillText(title, PADDING, y);
     ctx.fillStyle = '#f6ecd9';
@@ -126,7 +126,7 @@ export async function renderForecastCard(sign: ZodiacSign, horoscope: DailyHoros
     y += 12;
   }
 
-  ctx.fillStyle = 'rgba(246, 236, 217, 0.6)';
+  ctx.fillStyle = 'rgba(246, 236, 217, 0.78)';
   ctx.font = `400 24px ${BODY_FONT}`;
   ctx.fillText('Til gamans gert · Menningar- og þjónustusvið', PADDING, HEIGHT - PADDING + 20);
 

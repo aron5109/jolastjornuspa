@@ -45,19 +45,21 @@ export function ZodiacInfo({ sign, collapsible }: Props) {
       ) : null}
 
       <div id={panelId} className="zodiac-info-panel" hidden={!expanded}>
-        <h2 id={`${panelId}-title`} className="zodiac-info-title">
-          Um {sign.nameAccusative}
-        </h2>
-        <div className="zodiac-info-art">
-          <ZodiacGlyph sign={sign.id} className="zodiac-info-glyph" />
-          <ZodiacConstellation
-            sign={sign}
-            active
-            className="zodiac-info-constellation"
-            label={`Stílfærð teikning af stjörnumerkinu ${sign.name}`}
-          />
+        <div className="zodiac-info-head">
+          <h2 id={`${panelId}-title`} className="zodiac-info-title">
+            <ZodiacGlyph sign={sign.id} className="zodiac-info-glyph" />
+            Um {sign.nameAccusative}
+          </h2>
+          <h3 className="zodiac-info-subtitle">Hefðbundnar tengingar í stjörnuspeki</h3>
+          <div className="zodiac-info-art">
+            <ZodiacConstellation
+              sign={sign}
+              active
+              className="zodiac-info-constellation"
+              label={`Stílfærð teikning af stjörnumerkinu ${sign.name}`}
+            />
+          </div>
         </div>
-        <h3 className="zodiac-info-subtitle">Hefðbundnar tengingar í stjörnuspeki</h3>
         <dl className="zodiac-info-list">
           {rows.map(([term, value]) => (
             <div key={term} className="zodiac-info-row">
