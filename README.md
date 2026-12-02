@@ -63,15 +63,11 @@ When Jólastjörnuspá runs inside another page, such as the Jólahorn window, i
 
 Detection: `src/utils/embed.ts`. Styles: the "embedded" section at the end of `src/styles/global.css`.
 
-## Testing switch: `OPEN_ALL_DAYS`
+## Testing other days: `previewDate`
 
-`src/config.ts` has one switch, `OPEN_ALL_DAYS`. **It is currently `true`**, so the site opens with all 31 days unlocked (the archive view), whatever the date. `?previewDate=` still overrides it, so the teaser and the day locks can be checked.
+There is no "open all days" switch any more: the live site follows the real date in Reykjavik and unlocks one new day each day. Before 1 December it shows a teaser ("Stjörnurnar eru að stilla sig af…" / "Jólastjörnuspáin opnar 1. desember.").
 
-**Before launch, set `OPEN_ALL_DAYS = false`** and push to `main`. The site then shows the teaser until 1 December and unlocks one day at a time, as described below.
-
-## Testing December before December: `previewDate`
-
-With `OPEN_ALL_DAYS = false`, before 1 December 2026 the live site shows a teaser ("Stjörnurnar eru að stilla sig af…" / "Jólastjörnuspáin opnar 1. desember."). To test any day, add `previewDate`; it overrides the clock and nothing else changes:
+To test another day, run the site locally (`npm run dev`) and add `previewDate`; it overrides the clock and nothing else changes. It only works on localhost, so visitors cannot open days ahead of time:
 
 ```
 ?previewDate=2026-12-01
@@ -80,9 +76,7 @@ With `OPEN_ALL_DAYS = false`, before 1 December 2026 the live site shows a tease
 ?sign=steingeit&previewDate=2026-12-24
 ```
 
-Full example: `https://aron5109.github.io/jolastjornuspa/?sign=steingeit&previewDate=2026-12-24`
-
-`previewDate` is for testing only. It is not shown or linked anywhere in the UI. All handling lives in one place, `readPreviewDate` / `resolveToday` in `src/utils/dates.ts`; the rest of the app never reads the clock directly. Any date works, so `?previewDate=2027-01-05` previews the archive.
+`previewDate` is for testing only and is ignored on the live site. It is not shown or linked anywhere in the UI. All handling lives in one place, `readPreviewDate` / `resolveToday` in `src/utils/dates.ts`; the rest of the app never reads the clock directly. Any date works, so `?previewDate=2027-01-05` previews the archive.
 
 ## Date behaviour (`Atlantic/Reykjavik`)
 
@@ -100,7 +94,7 @@ All date logic is evaluated in the `Atlantic/Reykjavik` time zone with `Intl.Dat
 |---|---|
 | `sign` | Zodiac id, e.g. `?sign=steingeit` opens that forecast directly |
 | `date` | A December date to open, e.g. `&date=2026-12-03`; ignored if that day is still locked |
-| `previewDate` | Testing override for "today" (see above) |
+| `previewDate` | Testing override for "today", localhost only (see above) |
 
 Zodiac ids: `hrutur`, `naut`, `tviburar`, `krabbi`, `ljon`, `meyja`, `vog`, `sporddreki`, `bogmadur`, `steingeit`, `vatnsberi`, `fiskar`.
 

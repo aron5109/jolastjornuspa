@@ -1,5 +1,3 @@
-import { OPEN_ALL_DAYS } from '../config';
-
 /**
  * All date logic for the site. Everything is evaluated in Atlantic/Reykjavik, never in the
  * visitor's device timezone. Iceland is UTC+0 all year, but the zone is still named explicitly
@@ -54,9 +52,9 @@ export function dayOfMonth(isoDate: string): number {
 /* ---------------------------------------------------------------------------------------------
  * Preview date (developer testing only)
  *
- * `?previewDate=YYYY-MM-DD` overrides the clock so every December date can be tested before
- * December. It is deliberately isolated here: nothing else in the app reads the clock directly.
- * It is not exposed anywhere in the UI.
+ * `?previewDate=YYYY-MM-DD` overrides the clock so every December date can be tested. It only
+ * works on localhost, so visitors to the live site cannot open days ahead of time. It is
+ * deliberately isolated here: nothing else in the app reads the clock directly.
  * ------------------------------------------------------------------------------------------- */
 
 export function readPreviewDate(search: string): string | null {
@@ -67,16 +65,24 @@ export function readPreviewDate(search: string): string | null {
 /** The first day after December: the site treats it as the archive, with every day open. */
 export const ARCHIVE_DAY = `${YEAR + 1}-01-01`;
 
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+
+/** True on a local development server, where `?previewDate=` is allowed. */
+export function isLocalHost(hostname: string): boolean {
+  return LOCAL_HOSTS.includes(hostname);
+}
+
 /**
- * The effective "today" for the site: the preview date when present, otherwise the Reykjavik
- * date. While `OPEN_ALL_DAYS` (src/config.ts) is on, the default is the archive so every day
- * can be tested; `?previewDate=` still wins so the teaser and day locks can be checked.
+ * The effective "today" for the site: the Reykjavik date, so one new day unlocks each day.
+ * On localhost `?previewDate=` overrides it for testing.
  */
-export function resolveToday(search: string, now: Date = new Date(), openAllDays = OPEN_ALL_DAYS): string {
-  const preview = readPreviewDate(search);
-  if (preview) return preview;
-  const today = reykjavikDateISO(now);
-  return openAllDays && today < ARCHIVE_DAY ? ARCHIVE_DAY : today;
+export function resolveToday(
+  search: string,
+  now: Date = new Date(),
+  hostname: string = globalThis.location?.hostname ?? '',
+): string {
+  const preview = isLocalHost(hostname) ? readPreviewDate(search) : null;
+  return preview ?? reykjavikDateISO(now);
 }
 
 export function sitePhase(today: string): SitePhase {
